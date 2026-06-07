@@ -1,0 +1,24 @@
+@model IEnumerable<bt.Models.Book>
+
+<h2>Book List</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach(var b in Model)
+    {
+        <tr>
+            <td>@b.Id</td>
+            <td><a href="/Book/Detail/@b.Id">@b.Name</a></td>
+            <td>@b.Price</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<a class="btn btn-primary" href="/Book/Create">Add Book</a>

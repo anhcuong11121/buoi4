@@ -1,0 +1,22 @@
+@model bt.Models.Book
+
+<h2>Add Book</h2>
+
+@if(ViewBag.Message != null)
+{
+    <div class="alert alert-success">@ViewBag.Message</div>
+}
+
+<form method="post" asp-action="Create">
+    <div class="form-group">
+        <label for="Name">Name</label>
+        <input class="form-control" id="Name" name="Name" value="@Model?.Name" />
+        <span class="text-danger">@Html.ValidationMessageFor(m => m.Name)</span>
+    </div>
+    <div class="form-group">
+        <label for="Price">Price</label>
+        <input class="form-control" id="Price" name="Price" value="@Model?.Price" />
+        <span class="text-danger">@Html.ValidationMessageFor(m => m.Price)</span>
+    </div>
+    <button type="submit" class="btn btn-primary">Add</button>
+</form>
